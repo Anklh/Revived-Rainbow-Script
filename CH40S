@@ -1,0 +1,70 @@
+-- Credits: @CH40S_V1RUS on YT
+-- im @CH40S_V1RUS on YT
+local TextChatService = game:GetService("TextChatService")
+local RunService = game:GetService("RunService")
+
+if not TextChatService:FindFirstChild("BubbleChatConfiguration") then
+    warn("Bubble chat is not enabled in thisexperience")
+    return
+end
+
+local textcolour = Color3.new(1, 0, 0)
+
+
+task.spawn(function()
+    local bubbleConfig = TextChatService:FindFirstChildOfClass("BubbleChatConfiguration")
+    if bubbleConfig then
+        bubbleConfig.BackgroundColor3 = Color3.fromRGB(0, 0, 0)  
+        bubbleConfig.BackgroundTransparency = 0.1               
+        bubbleConfig.TextSize = 16
+        bubbleConfig.Font = Enum.Font.Ubuntu
+        bubbleConfig.CornerRadius = UDim.new(0, 30)
+        bubbleConfig.TailVisible = true
+        bubbleConfig.Padding = 8
+        bubbleConfig.MaxWidth = 500
+        bubbleConfig.VerticalStudsOffset = 0
+        bubbleConfig.BubblesSpacing = 3
+        bubbleConfig.MinimizeDistance = 250
+        bubbleConfig.MaxDistance = 1000
+        
+        print("Bubble chat styling applied!")
+    end
+end)
+
+task.spawn(function()
+    while task.wait(0.1) do
+        for i = 0, 255, 5 do
+            textcolour = Color3.new(1, i/255, 0)
+            task.wait()
+        end
+        for i = 255, 0, -5 do
+            textcolour = Color3.new(i/255, 1, 0)
+            task.wait()
+        end
+        for i = 0, 255, 5 do
+            textcolour = Color3.new(0, 1, i/255)
+            task.wait()
+        end
+        for i = 255, 0, -5 do
+            textcolour = Color3.new(0, i/255, 1)
+            task.wait()
+        end
+        for i = 0, 255, 5 do
+            textcolour = Color3.new(i/255, 0, 1)
+            task.wait()
+        end
+        for i = 255, 0, -5 do
+            textcolour = Color3.new(1, 0, i/255)
+            task.wait()
+        end
+    end
+end)
+
+RunService.Heartbeat:Connect(function()
+    pcall(function()
+        local bubbleConfig = TextChatService:FindFirstChildOfClass("BubbleChatConfiguration")
+        if bubbleConfig then
+            bubbleConfig.TextColor3 = textcolour
+        end
+    end)
+end)
